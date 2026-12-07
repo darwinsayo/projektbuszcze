@@ -135,3 +135,59 @@ figure.plate.portrait{max-width:34rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .brand svg path{stroke-width:3.2}
 body.dark{--gold:#CDB57A}
+
+/* ---------- polish ---------- */
+.hero{border-bottom:1px solid rgba(205,181,122,.55)}
+.hero:not(.hero--plain):not(.hero--short)::after{content:"";position:absolute;left:50%;bottom:1.4rem;z-index:2;width:1px;height:2.6rem;background:linear-gradient(180deg,rgba(205,181,122,0),var(--gold-soft));transform:translateX(-50%)}
+.top::before{content:"";position:absolute;inset:0 0 -2.5rem;z-index:-1;background:linear-gradient(180deg,rgba(8,17,31,.55),rgba(8,17,31,0));pointer-events:none}
+.hero--plain .hero-inner{padding-top:8rem}
+.hero--plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(205,181,122,0),rgba(205,181,122,.7),rgba(205,181,122,0))}
+
+/* story: bigger plates, calmer timeline */
+figure.plate{max-width:62rem}
+figure.plate.portrait{max-width:40rem}
+figure.plate img{transition:box-shadow .5s}
+ol.timeline{border-left:0;position:relative;padding-left:2.2rem}
+ol.timeline::before{content:"";position:absolute;left:0;top:.4rem;bottom:.4rem;width:1px;background:linear-gradient(180deg,rgba(205,181,122,0),var(--gold-soft) 8%,var(--gold-soft) 92%,rgba(205,181,122,0))}
+ol.timeline li::before{left:-2.52rem;width:.72rem;height:.72rem;background:var(--gold);border:0;box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--gold-soft)}
+ol.timeline .year{font-size:1.5rem}
+
+/* remembrance: candle glow */
+body.dark .hero--plain{background:radial-gradient(70% 120% at 50% 130%,#3A4D7C 0%,#1B2C52 38%,var(--night) 72%)}
+.flame{display:flex;justify-content:center;margin:0 0 1.6rem;filter:drop-shadow(0 0 16px rgba(241,227,184,.55)) drop-shadow(0 0 40px rgba(205,181,122,.35))}
+.flame svg{transform-origin:50% 90%}
+body.dark main>section:first-of-type{background:radial-gradient(60% 22rem at 50% 0,rgba(241,227,184,.09),rgba(241,227,184,0) 70%)}
+body.dark .names li{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.45}
+body.dark ol.accounts li{font-size:1.15rem}
+body.dark h2.sub{display:flex;align-items:center;gap:1rem}
+body.dark h2.sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(205,181,122,.55),rgba(205,181,122,0))}
+
+@media (prefers-reduced-motion:no-preference){
+  .flame svg{animation:flicker 4.2s ease-in-out infinite}
+  @keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}18%{transform:scale(.97,1.04) rotate(-1.2deg)}37%{transform:scale(1.02,.98) rotate(.8deg)}61%{transform:scale(.98,1.03) rotate(-.6deg)}82%{transform:scale(1.01,1) rotate(1deg)}}
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  ol.timeline li.reveal{transition-delay:.05s}
+  .hero img.bg{animation:settle 2.6s ease-out both,drift 40s ease-in-out 2.6s infinite alternate}
+  @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.045) translate3d(-.6%,-.8%,0)}}
+}
+
+/* print: the remembrance page should print cleanly */
+@media print{
+  html,body,body.dark{background:#fff!important;color:#000!important;font-size:11.5pt}
+  .top,.hero img.bg,.hero::before,.hero::after,.flame,footer .stars,.splash .langs{display:none!important}
+  .hero,.hero--plain{min-height:0!important;background:#fff!important;color:#000!important;border:0}
+  .hero-inner{padding:0 0 1rem!important}
+  .hero h1,.hero .tag,.kicker,.where{color:#000!important;text-shadow:none!important;opacity:1!important;transform:none!important}
+  .hero h1{font-size:28pt}
+  h2,body.dark h2,h2.sub,h3{color:#000!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+  .names li::before,ol.accounts li::before{color:#555!important}
+  ol.accounts strong,.note,.rite,body.dark .small,body:not(.dark) .rite{color:#000!important}
+  figure.plate{max-width:70%;break-inside:avoid}
+  figure.plate img{box-shadow:none;background:#fff}
+  footer{background:#fff!important;color:#000!important;padding:1rem 0 0}
+  a{text-decoration:none}
+  section{padding-top:1.2rem!important}
+  h2,h3,h2.sub{break-after:avoid}
+}
